@@ -1,5 +1,6 @@
 import { HomeFooter } from '../components/home/HomeFooter';
 import { HomeNav } from '../components/home/HomeNav';
+import { CtaActions } from '../components/common/CtaActions';
 import { blogIndexPath } from '../data/blog';
 import { formatDuration, hubSectionsForLang, hubStrings, hubTotals, type HubItem } from '../data/learnHub';
 import {
@@ -9,7 +10,6 @@ import {
   type LessonLang,
 } from '../data/lessons';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
-import { trackStudioClick, withUtm } from '../lib/track';
 
 type LearnIndexPageProps = {
   lang: LessonLang;
@@ -165,13 +165,7 @@ export function LearnIndexPage({ lang }: LearnIndexPageProps) {
               {t.ctaTitle}
             </h2>
             <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-white/85 md:text-lg">{t.ctaBody}</p>
-            <a
-              href={withUtm('https://studio.shot.is/', 'learn_hub')}
-              onClick={() => trackStudioClick('learn_hub')}
-              className="mt-8 inline-flex items-center justify-center bg-white px-9 py-5 text-xs font-black uppercase tracking-[0.26em] text-black transition-all hover:-rotate-1 hover:bg-black hover:text-white"
-            >
-              {t.ctaButton}
-            </a>
+            <CtaActions location="learn_hub" lang={lang} briefLabel={t.ctaButton} />
           </div>
         </section>
       </main>

@@ -37,6 +37,7 @@ export const useCanvas = () => {
 };
 
 export const INK = '#17130e';
+/** The brand red. Keep equal to `--accent-rgb` in src/index.css; the prerender step checks it. */
 export const ACCENT = '#ff1100';
 
 export const toneColor = (tone: VisualTone | undefined) =>

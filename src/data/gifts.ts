@@ -57,7 +57,7 @@ export type GiftPageContent = {
 };
 
 const defaultTheme: GiftTheme = {
-  accent: '#ff1100',
+  accent: 'var(--accent)',
   heroFrom: '#000000',
   heroTo: '#250300',
   light: '#f6f6f6',

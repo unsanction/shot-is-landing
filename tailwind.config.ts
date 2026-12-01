@@ -5,7 +5,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        accent: '#ff1100',
+        // One source of truth for the brand red: --accent-rgb in src/index.css.
+        accent: 'rgb(var(--accent-rgb) / <alpha-value>)',
         paper: '#faf7f1',
         ink: '#17130e',
       },

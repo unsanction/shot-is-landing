@@ -2,7 +2,7 @@
  * Site-wide GA4 event plumbing. Same SSR-safe gtag guard as the gift pages
  * (src/gifts/shared.ts), generalized for the whole landing.
  *
- * Event names are snake_case (cta_click, studio_outbound_click, blog_read);
+ * Event names are snake_case (cta_click, waitlist_join, contact_click, blog_read);
  * params are snake_case per GA4 convention so they can be registered as
  * custom dimensions. Params are invisible in GA4 reports until registered
  * in Admin → Custom definitions.
@@ -77,3 +77,9 @@ export const trackStudioClick = (location: CtaLocation) =>
  *  the GA4 count matches the rows in the backend's waitlist table. */
 export const trackWaitlist = (location: CtaLocation, status: 'joined' | 'already_joined' | 'error') =>
   track('waitlist_join', { location, status, ...pageContext() });
+
+/** A managed-production lead usually starts as a click on an address on
+ *  /contact. The email itself is sent from the visitor's own mail client and
+ *  never reaches us as an event, so this click is the closest signal we can count. */
+export const trackContactClick = (channel: 'hello' | 'press') =>
+  track('contact_click', { channel, ...pageContext() });

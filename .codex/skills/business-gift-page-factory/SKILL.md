@@ -68,7 +68,7 @@ Lead with the owner's problem, not SHOT.IS's product. Use the real numbers as th
 Every gift page = a **constant SHOT.IS signature layer** wrapping a **brand-themed body**.
 
 Constant SHOT.IS layer (same on every page, so it reads as a SHOT.IS product and fits shot.is):
-- **Header:** dark SHOT.IS band — `BrandLink` logo + red accent `#ff1100` + JetBrains Mono label (`GIFT FOR {BRAND}`), with the brand's own logo shown as the recipient.
+- **Header:** dark SHOT.IS band — `BrandLink` logo + red accent (`--accent`, set in `src/index.css`) + JetBrains Mono label (`GIFT FOR {BRAND}`), with the brand's own logo shown as the recipient.
 - **Footer:** dark SHOT.IS band — "made by SHOT.IS · shot.is" + CTA.
 - **AI-disclosure:** a SHOT.IS signature block (dark, red accent, mono) — NOT recolored per brand. This is the honest platform signature.
 

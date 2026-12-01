@@ -19,7 +19,7 @@ function CreatorCard({ creator, index }: { creator: Creator; index: number }) {
       >
         {creator.name}
       </h3>
-      <p className="mt-2 font-mono text-[10px] uppercase tracking-widest opacity-40">{creator.description}</p>
+      <p className="mt-2 text-sm font-medium text-black/55">{creator.description}</p>
     </article>
   );
 }
@@ -35,8 +35,8 @@ export function RosterSection() {
             <span className="italic text-accent">SHIP.</span>
           </h2>
           <p className="max-w-md text-base font-bold uppercase leading-tight md:text-lg xl:text-right">
-            Product heroes, character-led spots, and virtual influencer personas, built as systems so your brand looks
-            identical across every variant. The frames below come from shipped campaigns.
+            Product heroes, brand mascots, and virtual creators — consistent across every cut. All frames below are from
+            shipped campaigns.
           </p>
         </div>
 

@@ -13,7 +13,7 @@ const fontsDir = join(projectRoot, 'assets', 'fonts');
 
 const WIDTH = 1200;
 const HEIGHT = 630;
-const ACCENT = '#ff1100';
+const ACCENT = '#ff1100'; // the brand red: keep equal to --accent-rgb in src/index.css
 
 // Minimal React-element factory satori understands (no JSX in .mjs).
 const el = (type, style, children) => ({ type, props: { style, ...(children !== undefined ? { children } : {}) } });

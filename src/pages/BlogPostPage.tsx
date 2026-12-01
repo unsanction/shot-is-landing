@@ -1,5 +1,6 @@
 import { HomeFooter } from '../components/home/HomeFooter';
 import { HomeNav } from '../components/home/HomeNav';
+import { CtaActions } from '../components/common/CtaActions';
 import { formatDate, renderBlock, renderInline } from '../components/blog/BlogProse';
 import { ReadingProgress } from '../components/blog/ReadingProgress';
 import { ScrollyArticle } from '../components/blog/ScrollyArticle';
@@ -14,7 +15,6 @@ import {
 } from '../data/blog';
 import { useReadProgress } from '../hooks/useReadProgress';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
-import { trackStudioClick, withUtm } from '../lib/track';
 
 type BlogPostPageProps = {
   post: BlogPost;
@@ -178,13 +178,7 @@ export function BlogPostPage({ post }: BlogPostPageProps) {
           <div className="mx-auto max-w-[44rem]">
             <h2 className="text-3xl font-black uppercase leading-[0.95] tracking-tight md:text-5xl">{t.ctaTitle}</h2>
             <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-white/85 md:text-lg">{t.ctaBody}</p>
-            <a
-              href={withUtm('https://studio.shot.is/', 'blog_post')}
-              onClick={() => trackStudioClick('blog_post')}
-              className="mt-8 inline-flex items-center justify-center bg-white px-9 py-5 text-xs font-black uppercase tracking-[0.26em] text-black transition-all hover:-rotate-1 hover:bg-black hover:text-white"
-            >
-              {t.ctaButton}
-            </a>
+            <CtaActions location="blog_post" lang={post.lang} briefLabel={t.ctaButton} />
           </div>
         </section>
 

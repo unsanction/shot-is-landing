@@ -10,7 +10,11 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --accent: #ff1100;
+  /* Brand red, as an RGB triplet so Tailwind can apply opacity to it (bg-accent/10). */
+  /* #FF1100: signature neon brand red. scripts/generate-og.mjs and the article visuals repeat
+     the hex; the prerender step fails the build if they drift apart. */
+  --accent-rgb: 255 17 0;
+  --accent: rgb(var(--accent-rgb));
   --bg: #000000;
 }
 
@@ -29,6 +33,114 @@ body {
      suppresses horizontal overflow at the viewport, so body needs nothing. */
   background-color: var(--bg);
   color: #ffffff;
+}
+
+/* Phones (below Tailwind's `sm`). Syne at 800–900 is a very wide face: one
+   long uppercase word in a display heading is wider than its box (COMMERCIAL
+   ≈ 424px at 36px, PERFORMANCE ≈ 403px at 30px, (ANONYMIZED) ≈ 443px), and
+   the page-level clamps only start growing at 460–580px, so every phone got
+   their fixed minimum. `overflow-x: clip` on <html> then cut the word off, or
+   let it widen the page box, which stretches the fixed header and pushes its
+   menu button off-screen (10 of 47 pages at 390px, 13 at 360px).
+
+   Two rules fix it. The caps keep each size it already had and only shrink it
+   when the viewport is too narrow for an 11–12 letter word in the page gutter
+   (7vw ≈ 27px at 390px). `break-word` is the net underneath: a heading may
+   break a word rather than lose letters or widen the page.
+
+   Unlayered on purpose, so each rule overrides the Tailwind size utility it
+   names. Above 639px nothing here applies. To check after adding a heading:
+   the page's scrollWidth must equal its clientWidth at 320, 360 and 390px. */
+@media (max-width: 639px) {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+  }
+
+  /* Tailwind steps. */
+  :is(h1, h2, h3, h4)[class~='text-lg'] {
+    font-size: min(1.125rem, 5.3vw);
+  }
+
+  /* 90px, not 40px: these are card titles (page gutter plus the card's padding). */
+  :is(h1, h2, h3, h4)[class~='text-xl'] {
+    font-size: min(1.25rem, calc((100vw - 90px) / 14.2)); /* MARKETPLACE? */
+  }
+
+  :is(h1, h2, h3, h4)[class~='text-2xl'] {
+    font-size: min(1.5rem, 5.3vw);
+  }
+
+  :is(h1, h2, h3, h4)[class~='text-3xl'] {
+    font-size: min(1.875rem, 6.3vw);
+  }
+
+  :is(h1, h2, h3, h4)[class~='text-4xl'] {
+    font-size: min(2.25rem, 6.9vw);
+  }
+
+  :is(h1, h2, h3, h4)[class~='text-5xl'] {
+    font-size: min(3rem, 9.5vw);
+  }
+
+  /* One-off fixed sizes. */
+  :is(h1, h2, h3, h4)[class~='text-[2rem]'] {
+    font-size: min(2rem, 8.5vw);
+  }
+
+  :is(h1, h2, h3, h4)[class~='text-[2.35rem]'] {
+    font-size: min(2.35rem, calc((100vw - 40px) / 8.9)); /* WINNERS. */
+  }
+
+  /* Page titles: the clamp as written, capped at the size that keeps the
+     longest word inside the page gutter (100vw - 40px). The divisor is that
+     word's width per 1px of font size, measured in Syne 800 uppercase, plus 4%
+     to spare. So the cap engages only where the word is that close to the edge,
+     and the title keeps its own size on wider screens. */
+  :is(h1, h2, h3, h4)[class~='text-[clamp(2rem,7vw,5.5rem)]'] {
+    font-size: min(clamp(2rem, 7vw, 5.5rem), calc((100vw - 40px) / 12)); /* PRODUCTION */
+  }
+
+  :is(h1, h2, h3, h4)[class~='text-[clamp(2.4rem,7vw,6.5rem)]'] {
+    font-size: min(clamp(2.4rem, 7vw, 6.5rem), calc((100vw - 40px) / 8.4)); /* MYSTERY */
+  }
+
+  :is(h1, h2, h3, h4)[class~='text-[clamp(2.2rem,7vw,6rem)]'] {
+    font-size: min(clamp(2.2rem, 7vw, 6rem), calc((100vw - 40px) / 8.6)); /* APRENDE */
+  }
+
+  :is(h1, h2, h3, h4)[class~='text-[clamp(1.9rem,6vw,4.75rem)]'] {
+    font-size: min(clamp(1.9rem, 6vw, 4.75rem), calc((100vw - 40px) / 13.1)); /* ALTERNATIVES, */
+  }
+
+  :is(h1, h2, h3, h4)[class~='text-[clamp(2.05rem,8.5vw,7.375rem)]'] {
+    font-size: min(clamp(2.05rem, 8.5vw, 7.375rem), calc((100vw - 40px) / 11.4)); /* INFLUENCER */
+  }
+
+  :is(h1, h2, h3, h4)[class~='text-[clamp(1.85rem,5vw,3.25rem)]'] {
+    font-size: min(clamp(1.85rem, 5vw, 3.25rem), calc((100vw - 40px) / 14)); /* PERFORMANCE */
+  }
+
+  :is(h1, h2, h3, h4)[class~='text-[clamp(2rem,5.5vw,3.75rem)]'] {
+    font-size: min(clamp(2rem, 5.5vw, 3.75rem), calc((100vw - 40px) / 12.1)); /* REFERENCES */
+  }
+
+  /* Card titles. */
+  :is(h1, h2, h3, h4)[class~='text-[clamp(1.25rem,6.2vw,1.875rem)]'] {
+    font-size: min(clamp(1.25rem, 6.2vw, 1.875rem), 6vw);
+  }
+
+  :is(h1, h2, h3, h4)[class~='text-[clamp(1.25rem,5.5vw,1.55rem)]'] {
+    font-size: min(clamp(1.25rem, 5.5vw, 1.55rem), 5.9vw);
+  }
+
+  :is(h1, h2, h3, h4)[class~='text-[clamp(1.75rem,7.5vw,2.25rem)]'] {
+    font-size: min(clamp(1.75rem, 7.5vw, 2.25rem), 8vw);
+  }
 }
 
 a {
@@ -98,7 +210,7 @@ summary {
 .hero-stage::after {
   position: absolute;
   inset: -10%;
-  background: radial-gradient(circle at 50% 24%, rgba(255, 17, 0, 0.22) 0%, transparent 48%);
+  background: radial-gradient(circle at 50% 24%, rgb(var(--accent-rgb) / 0.22) 0%, transparent 48%);
   content: '';
   filter: blur(24px);
   pointer-events: none;
@@ -117,7 +229,7 @@ summary {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 20%, rgba(255, 17, 0, 0.15) 0%, transparent 36%),
+    radial-gradient(circle at 50% 20%, rgb(var(--accent-rgb) / 0.15) 0%, transparent 36%),
     linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.58) 56%, rgba(0, 0, 0, 0.92) 100%);
 }
 
@@ -186,6 +298,15 @@ summary {
   border-color: var(--accent);
 }
 
+.bg-accent .input-underlined {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.35);
+}
+
+.bg-accent .input-underlined:focus {
+  border-color: #ffffff;
+}
+
 .image-card {
   position: relative;
   overflow: hidden;
@@ -252,7 +373,7 @@ summary {
     linear-gradient(90deg, rgba(255, 255, 255, 0.08) 10px, transparent 10px),
     linear-gradient(rgba(0, 0, 0, 0.2) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.2) 75%, rgba(0, 0, 0, 0.2)),
     linear-gradient(90deg, rgba(0, 0, 0, 0.2) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.2) 75%, rgba(0, 0, 0, 0.2));
-  background-color: #ff1100;
+  background-color: var(--accent);
   background-position: 0 0, 10px 10px, 0 5px, 10px 15px, 0 0, 0 0, 10px 10px;
   background-size: 20px 20px;
 }
@@ -262,7 +383,7 @@ summary {
 .cx-section {
   --cx-line: rgba(255, 255, 255, 0.11);
   --cx-line-strong: rgba(255, 255, 255, 0.2);
-  --cx-run: #62b4ff;
+  --cx-run: var(--accent);
   --cx-ok: #5ed28c;
   --cx-warn: #e9ab3d;
   --cx-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -270,7 +391,7 @@ summary {
   overflow: hidden;
   border-top: 1px solid var(--cx-line);
   background:
-    radial-gradient(ellipse 60% 40% at 78% 8%, rgba(255, 17, 0, 0.12), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 78% 8%, rgb(var(--accent-rgb) / 0.12), transparent 70%),
     #050506;
   padding: 7rem 1.25rem;
   color: #fff;
@@ -398,7 +519,7 @@ summary {
   height: 0.45rem;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 12px rgba(255, 17, 0, 0.9);
+  box-shadow: 0 0 12px rgb(var(--accent-rgb) / 0.9);
 }
 
 .cx-toolbar__meta {
@@ -424,6 +545,8 @@ summary {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 20px 20px;
   align-items: stretch;
   gap: 1.25rem 2rem;
   min-width: 0;
@@ -510,12 +633,12 @@ summary {
   stroke-dasharray: 7 6;
 }
 
-.cx-edge.is-flowing .cx-edge__base { stroke: rgba(98, 180, 255, 0.35); }
+.cx-edge.is-flowing .cx-edge__base { stroke: rgba(255, 17, 0, 0.35); }
 
 .cx-edge.is-flowing .cx-edge__flow {
   stroke: var(--cx-run);
   stroke-dasharray: 14 320;
-  filter: drop-shadow(0 0 5px rgba(98, 180, 255, 0.85));
+  filter: drop-shadow(0 0 6px rgba(255, 17, 0, 0.9));
   animation: cx-flow 1.15s linear infinite;
 }
 
@@ -544,9 +667,17 @@ summary {
 .cx-node.is-queued { opacity: 0.7; border-style: dashed; }
 
 .cx-node.is-running {
-  border-color: var(--cx-run);
-  box-shadow: 0 0 0 1px rgba(98, 180, 255, 0.25), 0 0 38px rgba(31, 135, 255, 0.22);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(255, 17, 0, 0.45), 0 0 42px rgba(255, 17, 0, 0.28);
   transform: translateY(-2px);
+}
+
+.cx-node--direction {
+  cursor: pointer;
+}
+
+.cx-node--direction:hover {
+  border-color: rgba(255, 17, 0, 0.65);
 }
 
 .cx-node.is-fresh { border-color: rgba(94, 210, 140, 0.4); }
@@ -779,7 +910,7 @@ summary {
   background: rgba(255, 255, 255, 0.16);
 }
 
-.cx-timeline i.is-accent { background: rgba(255, 17, 0, 0.65); }
+.cx-timeline i.is-accent { background: rgb(var(--accent-rgb) / 0.65); }
 
 .cx-badge {
   position: absolute;
@@ -849,7 +980,7 @@ summary {
   display: block;
   height: 100%;
   background: var(--cx-run);
-  box-shadow: 0 0 10px rgba(98, 180, 255, 0.9);
+  box-shadow: 0 0 12px rgba(255, 17, 0, 0.9);
   transform-origin: left;
   transition: transform 90ms linear;
 }
@@ -932,7 +1063,7 @@ summary {
   width: 100%;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 3px;
-  background: linear-gradient(150deg, rgba(255, 17, 0, 0.1), transparent 55%), #040405;
+  background: linear-gradient(150deg, rgb(var(--accent-rgb) / 0.1), transparent 55%), #040405;
   aspect-ratio: 9 / 16;
   place-items: center;
 }
@@ -1153,11 +1284,17 @@ summary {
   transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
 }
 
-.cx-presets button:hover:not(:disabled),
-.cx-presets button[aria-pressed='true'] {
-  border-color: rgba(255, 255, 255, 0.7);
+.cx-presets button:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.65);
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
+}
+
+.cx-presets button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: rgba(255, 17, 0, 0.16);
+  color: #fff;
+  box-shadow: 0 0 22px rgba(255, 17, 0, 0.22);
 }
 
 .cx-presets button:disabled,
@@ -1326,7 +1463,9 @@ summary {
 @media (max-width: 767px) {
   .cx-section { padding: 5rem 1rem; }
   .cx-intro { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; margin-bottom: 2rem; }
-  .cx-intro h2 { font-size: clamp(2.1rem, 10vw, 3.4rem); }
+  /* Capped like the headings in the phone block at the top of this file: a
+     full stop alone on the next line is worse than 2px of size. */
+  .cx-intro h2 { font-size: min(clamp(2.1rem, 10vw, 3.4rem), calc((100vw - 32px) / 9.3)); }
   .cx-toolbar { font-size: 0.52rem; }
   .cx-toolbar__meta { gap: 0.85rem; }
   .cx-toolbar__meta span:last-child { display: none; }
@@ -1633,7 +1772,7 @@ summary {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(255, 17, 0, 0.06) 0%, transparent 60%);
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgb(var(--accent-rgb) / 0.06) 0%, transparent 60%);
   pointer-events: none;
 }
 
@@ -1680,8 +1819,8 @@ summary {
 .stat-row:hover .stat-row__number {
   color: var(--accent);
   text-shadow:
-    0 0 40px rgba(255, 17, 0, 0.3),
-    0 0 120px rgba(255, 17, 0, 0.1);
+    0 0 40px rgb(var(--accent-rgb) / 0.3),
+    0 0 120px rgb(var(--accent-rgb) / 0.1);
 }
 
 .stat-row__info {
@@ -1789,7 +1928,7 @@ summary {
   /* The literal brand red, not a scoped custom property: this bar renders as a
      sibling of the article, outside any `.bx-` scope, so a var defined there
      resolves to nothing and the bar paints transparent. */
-  background: #ff1100;
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left center;
   will-change: transform;
@@ -1838,11 +1977,11 @@ summary {
 }
 
 .bx-stage__tick.is-past {
-  background: rgba(255, 17, 0, 0.32);
+  background: rgb(var(--accent-rgb) / 0.32);
 }
 
 .bx-stage__tick.is-current {
-  background: #ff1100;
+  background: var(--accent);
   transform: scaleX(2.6);
 }
 
@@ -1910,7 +2049,7 @@ summary {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.16em;
-  color: #ff1100;
+  color: var(--accent);
 }
 
 .bx-stage__index-total {
@@ -2191,7 +2330,7 @@ summary {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: #ff1100;
+  color: var(--accent);
 }
 
 .bx-nav__total {
@@ -2228,7 +2367,7 @@ summary {
 .bx-nav__track > span {
   display: block;
   height: 100%;
-  background: #ff1100;
+  background: var(--accent);
   transform-origin: left center;
   transition: transform 300ms ease;
 }
@@ -2272,7 +2411,7 @@ summary {
 }
 
 .bx-nav__sheet a.is-current {
-  background: rgba(255, 17, 0, 0.08);
+  background: rgb(var(--accent-rgb) / 0.08);
   font-weight: 800;
   color: #17130e;
 }

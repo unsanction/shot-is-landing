@@ -11,7 +11,7 @@ import {
   type DemoNodeStatus,
   type DemoPreset,
 } from '../../data/canvasDemo';
-import { track, trackStudioClick, withUtm } from '../../lib/track';
+import { track, trackCta } from '../../lib/track';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 type Phase = 'idle' | 'running' | 'done' | 'dirty';
@@ -144,9 +144,7 @@ function NodeBody({
           <div className="cx-media cx-media--prompt">
             <p>{preset.prompt}</p>
           </div>
-          <p className="cx-meta">
-            <span className="cx-chip">editable</span> 1 of {demoPresets.length} directions
-          </p>
+          <p className="cx-meta">1 of {demoPresets.length} directions</p>
         </>
       );
 
@@ -311,31 +309,34 @@ export function CanvasDemoSection() {
     setSelectedId(preset.id);
     track('canvas_demo_prompt_change', { preset: preset.id });
 
-    if (phase === 'idle') return;
+      if (phase === 'idle') return;
 
-    if (preset.id === renderedId) {
-      setPhase('done');
       setStatuses((current) => {
         const next = { ...current };
-        demoNodes.forEach((node) => {
-          next[node.id] = 'fresh';
+        next.reference = 'cached';
+        next.direction = 'fresh';
+        generatedNodeIds.forEach((id) => {
+          next[id] = 'queued';
         });
         return next;
       });
-      return;
-    }
+      setLog((lines) =>
+        [...lines, `direction → "${preset.label.toLowerCase()}" · re-running ${generatedNodeIds.length} nodes (1 cached)`].slice(
+          -40,
+        ),
+      );
+      setQueue(generatedNodeIds);
+      setStep(0);
+      setProgress(zeroProgress());
+      setPhase('running');
+      track('canvas_demo_run_stale', { preset: preset.id, node_count: generatedNodeIds.length });
+    };
 
-    setPhase('dirty');
-    setStatuses((current) => {
-      const next = { ...current };
-      next.reference = 'cached';
-      next.direction = 'fresh';
-      generatedNodeIds.forEach((id) => {
-        next[id] = 'stale';
-      });
-      return next;
-    });
-    setLog((lines) => [...lines, `direction changed → ${generatedNodeIds.length} nodes stale`].slice(-40));
+  const cyclePreset = () => {
+    if (isRunning) return;
+    const idx = demoPresets.findIndex((p) => p.id === selectedId);
+    const next = demoPresets[(idx + 1) % demoPresets.length];
+    selectPreset(next);
   };
 
   const reset = () => {
@@ -473,7 +474,7 @@ export function CanvasDemoSection() {
     : isDirty
       ? `Re-run ${generatedNodeIds.length} stale nodes`
       : hasOutput
-        ? 'All nodes fresh'
+        ? 'Replay graph'
         : 'Run workflow';
 
   return (
@@ -481,7 +482,6 @@ export function CanvasDemoSection() {
       <div className="cx-wrap">
         <header className="cx-intro">
           <div>
-            <p className="cx-kicker">Canvas mode · interactive demo</p>
             <h2>
               Build the whole ad.
               <br />
@@ -490,8 +490,7 @@ export function CanvasDemoSection() {
           </div>
           <div className="cx-intro__aside">
             <p>
-              References, prompts, image and video models wired into one re-runnable graph. Swap a creative direction
-              and Canvas keeps every approved result that still holds.
+              Wire references, prompts, and video models into one graph. Swap a hook and keep every approved frame.
             </p>
             <a href="/blog/canvas-mode-node-based-ai-video-workflow">How Canvas works ↗</a>
           </div>
@@ -507,7 +506,6 @@ export function CanvasDemoSection() {
               <span>
                 <b>{freshCount}</b>/{demoNodes.length} fresh
               </span>
-              <span>server-side graph</span>
             </span>
           </div>
 
@@ -531,13 +529,18 @@ export function CanvasDemoSection() {
               {demoNodes.map((node, index) => {
                 const status = statuses[node.id];
                 return (
-                  <article key={node.id} className={`cx-node cx-node--${node.id} is-${status}`} data-node={node.id}>
+                  <article
+                    key={node.id}
+                    className={`cx-node cx-node--${node.id} is-${status}`}
+                    data-node={node.id}
+                    onClick={node.id === 'direction' ? cyclePreset : undefined}
+                    title={node.id === 'direction' ? 'Click to switch direction and re-run downstream nodes' : undefined}
+                  >
                     {index > 0 ? <span className={`cx-rail is-${status}`} aria-hidden="true" /> : null}
                     <div className="cx-node__head">
                       <span className="cx-step" aria-hidden="true">
                         {index + 1}
                       </span>
-                      <span className="cx-node__kind">{node.kind}</span>
                       <span className={`cx-status cx-status--${status}`}>
                         {status === 'running' ? <i className="cx-spinner" aria-hidden="true" /> : null}
                         {statusLabel[status]}
@@ -694,11 +697,11 @@ export function CanvasDemoSection() {
               <button
                 type="button"
                 className="cx-run"
-                disabled={isRunning || phase === 'done'}
+                disabled={isRunning}
                 onClick={isDirty ? runChanged : runAll}
               >
                 {runLabel}
-                <span aria-hidden="true">▶</span>
+                <span aria-hidden="true">{hasOutput && !isDirty && !isRunning ? '↻' : '▶'}</span>
               </button>
             </div>
           </div>
@@ -710,10 +713,10 @@ export function CanvasDemoSection() {
 
         <div className="cx-foot">
           <p>
-            <strong>One graph.</strong> Every reference, model, branch and final render stays visible, cached and reusable.
+            <strong>One graph.</strong> Every reference, branch, and render cached and reusable.
           </p>
-          <a href={withUtm('https://studio.shot.is/', 'canvas_demo')} onClick={() => trackStudioClick('canvas_demo')}>
-            Open Canvas in Studio <span aria-hidden="true">↗</span>
+          <a href="#join" onClick={() => trackCta('canvas_demo', 'early_access')}>
+            Request Canvas access <span aria-hidden="true">↓</span>
           </a>
         </div>
       </div>

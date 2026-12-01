@@ -1,12 +1,16 @@
 export const studioUrl = 'https://studio.shot.is/';
 
+/** Where Studio CTAs point while Studio sign-in is invite-only: the waitlist
+ *  form on the home page. A link to Studio itself would end on "waitlisted". */
+export const studioWaitlistHref = '/#join';
+
 export const launchOffer = {
   label: 'Launch offer',
   price: '$4.99',
   priceValue: '4.99',
   currency: 'USD',
   unit: 'per video',
-  note: 'Limited-time self-serve price. Studio shows the model, duration, and credit cost before you generate.',
+  note: 'Launch price for Studio early access. Once you are in, Studio shows the model, duration, and credit cost before you generate.',
 };
 
 export type PricingOption = {
@@ -19,69 +23,66 @@ export type PricingOption = {
   features: string[];
   cta: string;
   href: string;
-  studio: boolean;
   featured?: boolean;
 };
 
+/** Managed first: it is the one offer anyone can buy today. */
 export const pricingOptions: PricingOption[] = [
   {
-    id: 'single',
-    eyebrow: 'Self-serve',
-    title: 'One AI video',
-    price: launchOffer.price,
-    unit: launchOffer.unit,
+    id: 'managed',
+    eyebrow: 'Available now',
+    title: 'Managed production',
+    price: 'Custom',
+    unit: 'per campaign',
     description:
-      'Start with one real generation instead of a subscription. Bring a prompt or a reference, pick the model, and see the cost before the run starts.',
+      'We direct, generate, QA, and cut finished ad variants ready for paid social — no tools to learn, no creators to wrangle.',
     features: [
-      'No monthly plan required for the launch offer',
-      'Reference-aware image-to-video workflows',
-      'Model and credit cost visible before generation',
+      'Creative direction & hook scripting',
+      'Human QA on faces, products, and labels',
+      'Test-ready edits named by hook and angle',
     ],
-    cta: 'Create a $4.99 video',
-    href: studioUrl,
-    studio: true,
+    cta: 'Brief a campaign',
+    href: '/contact',
     featured: true,
   },
   {
-    id: 'packs',
-    eyebrow: 'For testing volume',
-    title: 'Video packs',
-    price: 'Volume pricing',
-    unit: 'live in Studio',
+    id: 'single',
+    eyebrow: 'Studio · early access',
+    title: 'One AI video',
+    price: launchOffer.price,
+    unit: 'per video',
     description:
-      'Buy a video pack when one concept needs several hooks, scenes, or creator variants. Pack sizes and checkout pricing stay visible inside Studio.',
+      'Generate a real ad in SHOT.IS Studio with zero subscription. Invite-only during launch — join the list and we email your slot.',
     features: [
-      'Built for multi-variant creative testing',
-      'Credits can be routed across supported models',
-      'Current package pricing shown at checkout',
+      'Pay per video, no monthly lock-in',
+      'Reference-locked faces and products',
+      'Exact credit cost shown before you run',
     ],
-    cta: 'See video packs',
-    href: studioUrl,
-    studio: true,
+    cta: 'Request early access',
+    href: studioWaitlistHref,
   },
   {
-    id: 'managed',
-    eyebrow: 'Done for you',
-    title: 'Managed production',
-    price: 'Custom',
-    unit: 'per campaign brief',
+    id: 'packs',
+    eyebrow: 'Studio · volume',
+    title: 'Video packs',
+    price: 'Volume',
+    unit: 'credit packs',
     description:
-      'SHOT.IS plans, generates, reviews, and assembles your campaign when you want finished ad variants instead of another production tool to operate.',
+      'Built for teams testing 10+ hooks a week across multiple models. Pack pricing unlocks inside Studio with your invite.',
     features: [
-      'Creative direction and shot planning',
-      'Human QA for faces, products, and continuity',
-      'Finished edits and named testing variants',
+      'Multi-variant hook and angle testing',
+      'Route credits across Veo, Kling & more',
+      'Transparent checkout pricing inside Studio',
     ],
-    cta: 'Brief the managed studio',
-    href: '/contact',
-    studio: false,
+    cta: 'Join waitlist',
+    href: studioWaitlistHref,
   },
 ];
 
 export const pricingPageMeta = {
   path: '/pricing',
-  dateModified: '2026-08-25',
-  title: 'SHOT.IS Pricing: AI Videos from $4.99',
+  dateModified: '2026-11-11',
+  title: 'SHOT.IS Pricing: Managed AI Ads + Studio Early Access',
   description:
-    'Make one AI video for $4.99 during the SHOT.IS launch offer, choose volume video packs in Studio, or brief our team for campaign-ready ad variants.',
+    'Managed AI UGC ad production, quoted per campaign brief. SHOT.IS Studio, the self-serve app, is in invite-only early access at a $4.99 launch price per video.',
 };

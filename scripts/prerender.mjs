@@ -152,19 +152,19 @@ const renderLlmsTxt = (items, pageIndex, origin) => {
 
   return `# SHOT.IS
 
-> SHOT.IS is a self-serve AI UGC ad generator and managed production studio. Create one AI video from $4.99, buy a video pack for testing volume, or brief the team for finished campaign variants.
+> SHOT.IS is a managed AI UGC ad production studio built on its own generation platform. Brief the team for finished, test-ready campaign variants. SHOT.IS Studio, the self-serve app, is in invite-only early access at a $4.99 launch price per video.
 
 Full article content for LLMs: ${origin}/llms-full.txt
 RSS feed: ${origin}/feed.xml
 
 ## Primary Pages
 
-- [Home](${origin}/): Overview of the SHOT.IS self-serve AI UGC ad generator and managed production studio.
-- [Pricing](${origin}/pricing): The $4.99 self-serve launch offer, live video-pack pricing, and managed production boundary.
+- [Home](${origin}/): Overview of SHOT.IS managed AI UGC ad production, plus the Studio early-access waitlist.
+- [Pricing](${origin}/pricing): Managed production quoted per brief, the $4.99 Studio launch price, video-pack pricing, and the boundary between them.
 - [AI UGC Ads](${origin}/ai-ugc-ads): Service page for UGC-style AI videos, product demos, creator testimonials, hooks, and paid social variants.
 - [AI Video Ads](${origin}/ai-video-ads): Service page for short-form AI video ads built for TikTok, Instagram Reels, YouTube Shorts, app campaigns, and performance testing.
 - [Virtual Influencers](${origin}/virtual-influencers): Service page for AI creator identities, virtual influencer campaigns, reusable characters, brand lore, and social content systems.
-- [Studio app](https://studio.shot.is/): The SHOT.IS self-serve app for generating AI ad video and buying video packs.
+- [Studio app](https://studio.shot.is/): The SHOT.IS self-serve app for generating AI ad video and buying video packs. Sign-in is invite-only during early access; the waitlist is on the home page.
 - [FAQ](${origin}/faq): Canonical answers about SHOT.IS — what it does, what AI UGC ads cost, models used, consistency, and platform disclosure rules.
 - [About](${origin}/about): How SHOT.IS works as a studio, team principles, and AI content philosophy.
 - [Contact](${origin}/contact): Email channels and brief intake guidance for new engagements.
@@ -195,8 +195,9 @@ ${blogLines}
 
 - Brand: SHOT.IS
 - Site: ${origin}/
-- Category: self-serve AI UGC ad generator and managed AI ad production studio
-- Public pricing: limited-time $4.99 self-serve video offer; current video-pack pricing in Studio; managed campaigns scoped per brief
+- Category: managed AI ad production studio with a self-serve AI UGC ad generator (Studio) in invite-only early access
+- Public pricing: managed campaigns scoped per brief; Studio launch price $4.99 per video for invited early-access users; current video-pack pricing in Studio
+- Availability: managed production is open to new clients now; Studio sign-in is by invite, via the waitlist on ${origin}/
 - Audience: mobile apps, ecommerce brands, SaaS products, agencies, founders, and growth teams
 - Core outputs: UGC-style AI videos, creator personas, virtual influencers, campaign scripts, captions, thumbnails, visual directions, ad variants, product demos
 - Languages: English (primary, whole site) and Spanish (blog) — the blog is bilingual with hreflang-linked translations
@@ -205,7 +206,7 @@ ${blogLines}
 
 ## Preferred Summary
 
-SHOT.IS combines a self-serve AI UGC ad generator with managed production. Teams can create one AI video from $4.99, buy packs for creative testing, or brief the team for finished AI UGC ads, AI video ads, and virtual influencer campaigns.
+SHOT.IS is a managed AI UGC ad production studio. Teams brief SHOT.IS for finished AI UGC ads, AI video ads, and virtual influencer campaigns, delivered as test-ready variants. Its self-serve app, SHOT.IS Studio, is in invite-only early access at a $4.99 launch price per video.
 
 ## Citation Guidance
 
@@ -321,6 +322,25 @@ const main = async () => {
     throw new Error(`Video structured data invalid:\n  - ${videoProblems.join('\n  - ')}`);
   }
   console.log('video schema check: every VideoObject and Clip has its required fields');
+
+  // The brand red lives in --accent-rgb (src/index.css) and everything Tailwind or CSS paints
+  // reads it from there. Two renderers cannot take a CSS variable — the OG images and the
+  // article visuals — so they repeat the hex; fail the build if the copies drift apart.
+  const accentSource = await fs.readFile(join(projectRoot, 'src/index.css'), 'utf8');
+  const accentMatch = accentSource.match(/--accent-rgb:\s*(\d+)\s+(\d+)\s+(\d+)/);
+  const accentHex = accentMatch
+    ? [accentMatch[1], accentMatch[2], accentMatch[3]].map((v) => Number(v).toString(16).padStart(2, '0')).join('')
+    : null;
+  const accentProblems = [];
+  for (const file of ['scripts/generate-og.mjs', 'src/components/blog/visuals/shared.tsx']) {
+    const source = await fs.readFile(join(projectRoot, file), 'utf8');
+    const found = source.match(/ACCENT\s*=\s*'#([0-9a-f]{6})'/i);
+    if (!accentHex || !found || found[1].toLowerCase() !== accentHex) accentProblems.push(file);
+  }
+  if (accentProblems.length) {
+    throw new Error(`Brand red differs from --accent-rgb in src/index.css:\n  - ${accentProblems.join('\n  - ')}`);
+  }
+  console.log(`brand red check: stylesheet, OG images and article visuals agree on #${accentHex}`);
 
   // Firebase serves dist/404.html with a real HTTP 404 when no static route matches.
   const { appHtml: notFoundHtml, seo: notFoundSeo } = render('/404');

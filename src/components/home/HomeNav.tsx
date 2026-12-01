@@ -4,7 +4,7 @@ import { BrandLink } from '../common/BrandLink';
 import { isStudioUrl, trackCta, trackStudioClick, withUtm } from '../../lib/track';
 
 const menuLinks = navLinks.slice(0, -1);
-const studioLink = navLinks[navLinks.length - 1];
+const ctaLink = navLinks[navLinks.length - 1];
 
 type HomeNavProps = {
   /**
@@ -135,9 +135,10 @@ export function HomeNav({ solid = false }: HomeNavProps = {}) {
         </div>
 
         <a
-          href={withUtm(studioLink.href, 'nav')}
+          href={isStudioUrl(ctaLink.href) ? withUtm(ctaLink.href, 'nav') : ctaLink.href}
           onClick={() => {
-            trackStudioClick('nav');
+            if (isStudioUrl(ctaLink.href)) trackStudioClick('nav');
+            else trackCta('nav', ctaLink.label);
             setMenuOpen(false);
           }}
           className={`block bg-white px-8 py-5 text-center text-xs font-black uppercase tracking-[0.3em] text-black transition-all duration-300 active:scale-95 ${
@@ -145,7 +146,7 @@ export function HomeNav({ solid = false }: HomeNavProps = {}) {
           }`}
           style={{ transitionDelay: menuOpen ? '320ms' : '0ms' }}
         >
-          {studioLink.label}
+          {ctaLink.label}
         </a>
       </div>
     </>

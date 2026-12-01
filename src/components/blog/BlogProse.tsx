@@ -118,7 +118,7 @@ export function renderBlock(block: BlogBlock, index: number): ReactNode {
       );
     case 'callout':
       return (
-        <aside key={index} className="rounded-[4px] bg-ink px-6 py-6 text-paper shadow-[6px_6px_0_0_rgba(255,17,0,0.9)] md:px-8 md:py-7">
+        <aside key={index} className="rounded-[4px] bg-ink px-6 py-6 text-paper shadow-[6px_6px_0_0_var(--accent)] md:px-8 md:py-7">
           <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-accent">{block.title}</p>
           <p className="font-serif text-[1.08rem] leading-[1.7] text-paper/90">{renderInline(block.body)}</p>
         </aside>

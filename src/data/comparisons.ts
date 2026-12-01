@@ -33,7 +33,7 @@ export const comparisonPages: ComparisonPageContent[] = [
     rows: [
       {
         feature: 'What it is',
-        shotIs: 'AI ad studio + self-serve app (studio.shot.is): full-scene UGC-style ads via keyframe-to-video generation',
+        shotIs: 'AI ad studio + self-serve app (studio.shot.is, invite-only early access): full-scene UGC-style ads via keyframe-to-video generation',
         competitor: 'AI avatar video platform: talking-head videos from 500+ stock avatars or custom digital twins',
       },
       {
@@ -53,7 +53,7 @@ export const comparisonPages: ComparisonPageContent[] = [
       },
       {
         feature: 'Pricing model',
-        shotIs: 'Self-serve launch offer from $4.99/video; volume video packs in Studio; managed campaigns scoped per brief',
+        shotIs: 'Managed campaigns scoped per brief; Studio self-serve in invite-only early access at a $4.99/video launch price, volume packs inside Studio',
         competitor: 'Public plans from $29/mo (Creator) with credit metering; Avatar IV/V burns ~20 credits per minute',
       },
       {
@@ -63,7 +63,7 @@ export const comparisonPages: ComparisonPageContent[] = [
       },
       {
         feature: 'Common complaints to check',
-        shotIs: 'Managed production is custom-quoted; self-serve and pack pricing stay public in Studio',
+        shotIs: 'Managed production is custom-quoted; Studio launch and pack pricing are public, with Studio access by invite for now',
         competitor: 'Credit drain on failed renders and queue delays are the top user complaints (Trustpilot ~2.4/5 vs G2 4.8/5)',
       },
     ],
@@ -122,7 +122,7 @@ export const comparisonPages: ComparisonPageContent[] = [
     rows: [
       {
         feature: 'What it is',
-        shotIs: 'AI ad studio + self-serve app: full-scene ads generated keyframe-first with vision QA at every stage',
+        shotIs: 'AI ad studio + self-serve app (invite-only early access): full-scene ads generated keyframe-first with vision QA at every stage',
         competitor: 'AI actor platform: pick a synthetic performer, script the ad, render UGC-style clips',
       },
       {
@@ -142,17 +142,17 @@ export const comparisonPages: ComparisonPageContent[] = [
       },
       {
         feature: 'Pricing model',
-        shotIs: 'Self-serve launch offer from $4.99/video; volume video packs in Studio; managed campaigns scoped per brief',
+        shotIs: 'Managed campaigns scoped per brief; Studio self-serve in invite-only early access at a $4.99/video launch price, volume packs inside Studio',
         competitor: 'Not published. Third-party reports put entry around $110/mo for ~10 videos; verify at signup',
       },
       {
         feature: 'Trial',
-        shotIs: 'Self-serve studio app lets you generate before committing to a studio engagement',
+        shotIs: 'No open trial yet: Studio self-serve is invite-only, and managed work starts from a scoped brief',
         competitor: 'No free trial reported; first clip requires a paid plan',
       },
       {
         feature: 'Common complaints to check',
-        shotIs: 'Managed production is custom-quoted; self-serve and pack pricing stay public in Studio',
+        shotIs: 'Managed production is custom-quoted; Studio launch and pack pricing are public, with Studio access by invite for now',
         competitor: 'Credits burned on unusable generations, most-realistic actors gated to custom Pro tiers, email-only cancellation',
       },
     ],
@@ -165,13 +165,13 @@ export const comparisonPages: ComparisonPageContent[] = [
       'You need finished ads rather than raw clips, with QA, music, captions, beat-synced edit, and platform formats included.',
       'Product accuracy matters: labels, packaging, and the same product in every shot survive our keyframe QA gate.',
       'You want hook-variant economics: regenerate the first two seconds several ways instead of re-rendering whole clips.',
-      'You want to try before committing: the self-serve studio at studio.shot.is generates under your own account.',
+      'You want one accountable team: the managed studio owns the brief, the generation, the QA, and the final edit.',
     ],
     faq: [
       {
         question: 'Is SHOT.IS a cheaper Arcads alternative?',
         answer:
-          'Yes for self-serve generation: the SHOT.IS launch offer starts at $4.99 per video, while Arcads pricing is reported around $11+ per clip and remains unpublished. Managed SHOT.IS production is a different-shaped product because it also covers creative direction, QA, editing, and named testing variants.',
+          'On list price, yes: SHOT.IS Studio has a $4.99 per-video launch price, while Arcads pricing is reported around $11+ per clip and remains unpublished. Studio is invite-only for now, and managed SHOT.IS production is a different-shaped product because it also covers creative direction, QA, editing, and named testing variants.',
       },
       {
         question: 'Are Arcads’ AI actors more realistic than SHOT.IS creators?',
@@ -210,7 +210,7 @@ export const comparisonPages: ComparisonPageContent[] = [
     rows: [
       {
         feature: 'What it is',
-        shotIs: 'AI ad studio + self-serve app: keyframe-first scene generation with vision QA and finished edits',
+        shotIs: 'AI ad studio + self-serve app (invite-only early access): keyframe-first scene generation with vision QA and finished edits',
         competitor: 'URL-to-video generator: scripts, avatars, and batch ad variants auto-built from a product link',
       },
       {
@@ -225,7 +225,7 @@ export const comparisonPages: ComparisonPageContent[] = [
       },
       {
         feature: 'Pricing model',
-        shotIs: 'Self-serve launch offer from $4.99/video; volume video packs in Studio; managed campaigns scoped per brief',
+        shotIs: 'Managed campaigns scoped per brief; Studio self-serve in invite-only early access at a $4.99/video launch price, volume packs inside Studio',
         competitor: 'Public plans from $39/mo Starter, 100 credits; real avatar generations reportedly burn 50–90 credits each',
       },
       {
@@ -235,7 +235,7 @@ export const comparisonPages: ComparisonPageContent[] = [
       },
       {
         feature: 'Common complaints to check',
-        shotIs: 'Managed production is custom-quoted; self-serve and pack pricing stay public in Studio',
+        shotIs: 'Managed production is custom-quoted; Studio launch and pack pricing are public, with Studio access by invite for now',
         competitor: 'Credit opacity (headline video counts vs real credit burn), lip-sync re-renders, billing disputes; Trustpilot rating currently suspended',
       },
     ],
@@ -373,7 +373,7 @@ export const comparisonPages: ComparisonPageContent[] = [
         url: '/',
         bestFor: 'scene-real AI UGC ads, produced end to end',
         summary:
-          'A self-serve AI UGC ad generator plus managed studio that generates full scenes, covering creator, location, and product, keyframe-first with vision QA. Self-serve video starts at a $4.99 launch price, volume packs live in Studio, and managed campaign work is scoped per brief.',
+          'A managed AI UGC ad studio, with a self-serve app on the same pipeline, that generates full scenes, covering creator, location, and product, keyframe-first with vision QA. Managed campaign work is scoped per brief, and Studio self-serve is in invite-only early access at a $4.99 launch price.',
       },
       {
         name: 'Arcads',
@@ -450,7 +450,7 @@ export const comparisonPages: ComparisonPageContent[] = [
         url: '/',
         bestFor: 'finished scene-real ads rather than raw actor clips',
         summary:
-          'An AI ad studio that generates the whole ad, with creator, scene, and product held to QA-gated fidelity, then delivers beat-synced, caption-ready variant packs. It answers the two gaps reviewers cite most with Arcads: the missing edit layer and credit burn on unusable renders, since QA gates come before generation spend. Try it self-serve at studio.shot.is; studio work is scoped per brief.',
+          'An AI ad studio that generates the whole ad, with creator, scene, and product held to QA-gated fidelity, then delivers beat-synced, caption-ready variant packs. It answers the two gaps reviewers cite most with Arcads: the missing edit layer and credit burn on unusable renders, since QA gates come before generation spend. Studio self-serve at studio.shot.is is invite-only for now; studio work is scoped per brief.',
       },
       {
         name: 'Creatify',
@@ -525,9 +525,9 @@ export const comparisonPages: ComparisonPageContent[] = [
       {
         name: 'SHOT.IS',
         url: '/',
-        bestFor: 'finished, scene-real UGC ads (studio + self-serve)',
+        bestFor: 'finished, scene-real UGC ads (managed studio)',
         summary:
-          'Generates the whole ad rather than only an actor clip: keyframe-first scenes with locked product references, vision QA, beat-synced edits, and hook variants named for testing. Self-serve video starts at a $4.99 launch price, volume packs are available in Studio, and managed campaigns are scoped per brief.',
+          'Generates the whole ad rather than only an actor clip: keyframe-first scenes with locked product references, vision QA, beat-synced edits, and hook variants named for testing. Managed campaigns are scoped per brief, and Studio self-serve is in invite-only early access at a $4.99 launch price.',
       },
       {
         name: 'Arcads',

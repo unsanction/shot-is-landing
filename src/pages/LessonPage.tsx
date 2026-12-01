@@ -1,5 +1,6 @@
 import { HomeFooter } from '../components/home/HomeFooter';
 import { HomeNav } from '../components/home/HomeNav';
+import { CtaActions } from '../components/common/CtaActions';
 import { LessonPlayer } from '../components/learn/LessonPlayer';
 import {
   formatMinutes,
@@ -15,7 +16,6 @@ import {
   type Lesson,
 } from '../data/lessons';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
-import { trackStudioClick, withUtm } from '../lib/track';
 
 type LessonPageProps = {
   lesson: Lesson;
@@ -231,13 +231,7 @@ export function LessonPage({ lesson }: LessonPageProps) {
           <div className="mx-auto max-w-5xl">
             <h2 className="text-3xl font-black uppercase leading-[0.95] tracking-tight md:text-5xl">{t.ctaTitle}</h2>
             <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-white/85 md:text-lg">{t.ctaBody}</p>
-            <a
-              href={withUtm('https://studio.shot.is/', 'lesson')}
-              onClick={() => trackStudioClick('lesson')}
-              className="mt-8 inline-flex items-center justify-center bg-white px-9 py-5 text-xs font-black uppercase tracking-[0.26em] text-black transition-all hover:-rotate-1 hover:bg-black hover:text-white"
-            >
-              {t.ctaButton}
-            </a>
+            <CtaActions location="lesson" lang={lang} briefLabel={t.ctaButton} />
           </div>
         </section>
 

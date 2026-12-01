@@ -17,11 +17,11 @@ export const faqPageMeta = {
   path: '/faq',
   title: 'SHOT.IS FAQ: AI UGC Ads, Pricing, Models & Policy',
   description:
-    'Answers about SHOT.IS pricing, the $4.99 AI video launch offer, video packs, managed production, supported models, consistency, and platform disclosure rules.',
+    'Answers about SHOT.IS managed production, pricing, Studio early access, video packs, supported models, consistency, and platform disclosure rules.',
   eyebrow: 'FAQ',
   h1: 'QUESTIONS, ANSWERED STRAIGHT.',
   lede:
-    'What SHOT.IS is, what the $4.99 launch offer covers, when to buy a video pack, and when managed production is the better fit.',
+    'What SHOT.IS is, how managed production is priced, how Studio early access and its $4.99 launch price work, and when each one fits.',
 };
 
 export const faqGroups: FaqGroup[] = [
@@ -33,7 +33,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: 'What is SHOT.IS?',
         answer:
-          'SHOT.IS is a self-serve AI UGC ad generator and a managed production studio. Teams can create one AI video from $4.99, buy video packs for testing volume, or brief the SHOT.IS team to deliver campaign-ready AI UGC ads, AI video ads, and virtual influencer content.',
+          'SHOT.IS is a managed AI UGC ad production studio with its own generation platform. Teams brief the SHOT.IS team to deliver campaign-ready AI UGC ads, AI video ads, and virtual influencer content. SHOT.IS Studio, the self-serve app, is in invite-only early access at a $4.99 launch price per video.',
       },
       {
         question: 'How does SHOT.IS produce an AI ad?',
@@ -43,7 +43,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: 'What is the difference between SHOT.IS and studio.shot.is?',
         answer:
-          'SHOT.IS is the company and the public product site. studio.shot.is is the self-serve app where you generate AI video under your own account. Managed production runs the same pipeline and adds creative direction, human QA, editing, and campaign-ready delivery.',
+          'SHOT.IS is the company and the public product site. studio.shot.is is the self-serve app where you generate AI video under your own account; it is invite-only for now, and the waitlist lives on the SHOT.IS home page. Managed production runs the same pipeline and adds creative direction, human QA, editing, and campaign-ready delivery.',
       },
       {
         question: 'Who is SHOT.IS for?',
@@ -60,12 +60,12 @@ export const faqGroups: FaqGroup[] = [
       {
         question: 'How much does SHOT.IS cost?',
         answer:
-          'The SHOT.IS launch offer starts at $4.99 for one self-serve AI video. Video packs are available in Studio with live volume pricing. Managed production is quoted per campaign brief because it covers creative direction, QA, editing, and finished variants rather than a single generated clip.',
+          'Managed production is quoted per campaign brief because it covers creative direction, QA, editing, and finished variants rather than a single generated clip. SHOT.IS Studio, the self-serve app, is in invite-only early access: its launch price is $4.99 for one AI video, and video packs carry live volume pricing inside Studio.',
       },
       {
         question: 'Does SHOT.IS offer video packs?',
         answer:
-          'Yes. Video packs suit teams producing several hooks, scenes, creator variants, or product angles. Current pack sizes and checkout prices appear inside Studio, so the published offer and the live purchase flow stay aligned.',
+          'Yes, inside Studio. Video packs suit teams producing several hooks, scenes, creator variants, or product angles. Current pack sizes and checkout prices appear inside Studio, which is invite-only for now, so the published offer and the live purchase flow stay aligned.',
       },
       {
         question: 'Why does SHOT.IS talk about marginal cost per variant instead of cost per video?',

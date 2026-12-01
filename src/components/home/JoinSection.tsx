@@ -1,83 +1,53 @@
-import { FormEvent, useState } from 'react';
-import { trackCta, trackStudioClick, trackWaitlist, withUtm } from '../../lib/track';
-import { joinWaitlist, WaitlistError } from '../../lib/waitlist';
+import { useWaitlistForm } from '../../hooks/useWaitlistForm';
+import { trackCta } from '../../lib/track';
 
-type Status = 'idle' | 'submitting' | 'joined' | 'error';
-
+/**
+ * The home page's closing ask. Managed production is the offer anyone can buy
+ * today, so it gets the big button. Studio sign-in is invite-only, so the form
+ * below it is the Studio waitlist: it promises exactly what the backend's
+ * confirmation email says, nothing more.
+ */
 export function JoinSection() {
-  const [email, setEmail] = useState('');
-  /** Honeypot — hidden from humans, so a filled value means a bot. */
-  const [website, setWebsite] = useState('');
-  const [status, setStatus] = useState<Status>('idle');
-  const [message, setMessage] = useState('');
-
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (status === 'submitting') return;
-
-    trackCta('join_section', 'request_managed_quote');
-    setStatus('submitting');
-    setMessage('');
-
-    try {
-      const result = await joinWaitlist(email, 'join_section', website);
-      setMessage(
-        result.alreadyJoined
-          ? 'We already have this email. We will follow up about managed production.'
-          : 'Request received. We will follow up about managed production.',
-      );
-      setStatus('joined');
-      setEmail('');
-      trackWaitlist('join_section', result.alreadyJoined ? 'already_joined' : 'joined');
-    } catch (error) {
-      setMessage(
-        error instanceof WaitlistError
-          ? error.message
-          : 'Something broke on our side. Email hello@shot.is and we will add you manually.',
-      );
-      setStatus('error');
-      trackWaitlist('join_section', 'error');
-    }
-  };
+  const { email, setEmail, website, setWebsite, status, message, submit } = useWaitlistForm('join_section');
 
   return (
-    <section id="join" className="relative overflow-hidden bg-accent px-5 py-32 text-white md:px-8 md:py-60">
+    <section id="join" className="relative overflow-hidden bg-accent px-5 py-32 text-white md:px-8 md:py-56">
       <div className="carbon-fibre absolute inset-0 opacity-10 mix-blend-overlay" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-5xl">
-        <div className="mb-20 text-center md:mb-24">
+        <div className="mb-16 text-center md:mb-20">
           <h2 className="mb-8 text-5xl font-black uppercase leading-[0.85] tracking-tight sm:text-6xl md:text-[88px] lg:text-[120px]">
             MAKE ONE. <br />
             <span className="mix-blend-difference">THEN SCALE IT.</span>
           </h2>
-          <p className="text-lg font-bold uppercase italic tracking-[0.35em] opacity-80 md:text-2xl">
-            Start self-serve today, or ask the managed studio to ship the campaign for you.
+          <p className="mx-auto max-w-2xl text-lg font-medium leading-snug text-white/85 md:text-2xl">
+            Ship your first batch with our team, or claim an invite to Studio.
           </p>
         </div>
 
         <a
-          href={withUtm('https://studio.shot.is/', 'join_section')}
-          onClick={() => trackStudioClick('join_section')}
+          href="/contact"
+          onClick={() => trackCta('join_section', 'managed_brief')}
           className="mx-auto mb-16 flex min-h-16 max-w-2xl items-center justify-center bg-white px-8 py-5 text-center text-sm font-black uppercase tracking-[0.28em] text-black transition-all hover:-rotate-1 hover:bg-black hover:text-white md:text-base"
         >
-          Create a $4.99 video
+          Brief a campaign
         </a>
 
-        <p className="mb-8 text-center font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-white/70">
-          Need finished variants? Request managed production.
+        <p className="mb-8 text-center font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-white/75">
+          Or join the Studio waitlist
         </p>
 
-        <form onSubmit={handleSubmit} className="mx-auto flex max-w-2xl flex-col items-center">
+        <form onSubmit={submit} className="mx-auto flex max-w-2xl flex-col items-center">
           <input
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="YOUR_WORK_EMAIL"
+            placeholder="you@company.com"
             required
             autoComplete="email"
             disabled={status === 'submitting'}
             aria-describedby="join-status"
-            className="input-underlined mb-12 text-center font-black uppercase placeholder:text-white/20 disabled:opacity-50"
+            className="input-underlined mb-12 text-center font-black uppercase placeholder:text-white/30 disabled:opacity-50"
           />
 
           {/* Honeypot: off-screen, never announced, never tab-reachable. */}
@@ -95,27 +65,24 @@ export function JoinSection() {
           <button
             type="submit"
             disabled={status === 'submitting'}
-            className="w-full bg-black py-6 text-base font-black uppercase tracking-[0.35em] transition-all hover:bg-white hover:text-black disabled:cursor-wait disabled:opacity-70 md:py-8 md:text-xl md:tracking-[0.5em]"
+            className="w-full bg-black py-6 text-base font-black uppercase tracking-[0.3em] text-white transition-all hover:bg-white hover:text-black disabled:cursor-wait disabled:opacity-70 md:py-8 md:text-xl md:tracking-[0.4em]"
           >
-            {status === 'submitting' ? 'Sending…' : status === 'joined' ? 'Request received' : 'Request managed quote'}
+            {status === 'submitting' ? 'Sending…' : status === 'joined' ? 'You are on the list' : 'Join waitlist'}
           </button>
 
           <p
             id="join-status"
             role="status"
             aria-live="polite"
-            className={`mt-8 min-h-[1.5rem] text-center font-mono text-[11px] font-bold uppercase tracking-[0.28em] ${
-              status === 'error' ? 'text-black' : 'opacity-80'
+            className={`mt-6 min-h-[1.5rem] text-center font-mono text-[11px] font-bold uppercase tracking-[0.24em] ${
+              status === 'error' ? 'text-black' : 'text-white/85'
             }`}
           >
             {message}
           </p>
 
-          <p className="mt-2 text-center font-mono text-[11px] font-bold uppercase tracking-[0.28em] opacity-60">
-            Managed work is scoped per brief. Self-serve video packs are priced live in Studio.
-          </p>
-          <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.24em] opacity-45">
-            We will email you about SHOT.IS. Unsubscribe any time.{' '}
+          <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">
+            Invite-only launch ·{' '}
             <a href="/privacy" className="underline underline-offset-4">
               Privacy
             </a>

@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#050505" />
     <meta
       name="description"
-      content="Create AI UGC videos from $4.99 in the self-serve SHOT.IS Studio, buy video packs for creative testing, or brief the managed production team for finished ad campaigns."
+      content="Managed AI UGC ad production: brief SHOT.IS and get finished, test-ready ad variants. SHOT.IS Studio, the self-serve app, is in invite-only early access."
     />
     <meta name="yandex-verification" content="ab9151606a9e2a7b" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="AI UGC Ad Generator &amp; Video Studio | SHOT.IS" />
     <meta
       property="og:description"
-      content="Make one AI video from $4.99, buy a pack for testing volume, or brief SHOT.IS for managed AI ad production."
+      content="Managed AI UGC ad production: brief SHOT.IS and get finished, test-ready ad variants. SHOT.IS Studio, the self-serve app, is in invite-only early access."
     />
     <meta property="og:url" content="https://shot.is/" />
     <meta property="og:image" content="https://shot.is/media/hero/shot-hero-poster.webp" />
@@ -24,7 +24,7 @@
     <meta name="twitter:title" content="AI UGC Ad Generator &amp; Video Studio | SHOT.IS" />
     <meta
       name="twitter:description"
-      content="Make one AI video from $4.99, buy a pack for testing volume, or brief SHOT.IS for managed AI ad production."
+      content="Managed AI UGC ad production: brief SHOT.IS and get finished, test-ready ad variants. SHOT.IS Studio, the self-serve app, is in invite-only early access."
     />
     <meta name="twitter:image" content="https://shot.is/media/hero/shot-hero-poster.webp" />
     <link rel="canonical" href="https://shot.is/" />
@@ -51,6 +51,8 @@
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7VVEMHJKE2"></script>
     <script>
+      // Local dev and the scrolly QA server run on localhost: keep their visits out of the production property.
+      if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window['ga-disable-G-7VVEMHJKE2'] = true;
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
@@ -66,7 +68,7 @@
             "name": "SHOT.IS",
             "url": "https://shot.is",
             "logo": "https://shot.is/favicon.svg",
-            "description": "AI UGC ad generator and managed production studio for self-serve videos, creative testing packs, and campaign-ready ad variants."
+            "description": "Managed AI UGC ad production studio for campaign-ready ad variants, with SHOT.IS Studio, its self-serve app, in invite-only early access."
           },
           {
             "@type": "WebSite",
@@ -81,7 +83,7 @@
             "@id": "https://shot.is/#webpage",
             "url": "https://shot.is",
             "name": "AI UGC Ad Generator & Video Studio | SHOT.IS",
-            "description": "Make AI UGC ads from $4.99 in the self-serve SHOT.IS Studio, buy video packs for creative testing, or brief our team for finished campaigns.",
+            "description": "Managed AI UGC ad production: brief SHOT.IS and get finished, test-ready ad variants. SHOT.IS Studio, the self-serve app, is in invite-only early access.",
             "isPartOf": { "@id": "https://shot.is/#website" },
             "about": { "@id": "https://shot.is/#organization" },
             "primaryImageOfPage": {
@@ -96,7 +98,7 @@
             "name": "SHOT.IS Studio",
             "alternateName": "SHOT.IS AI UGC Ad Generator",
             "url": "https://studio.shot.is/",
-            "description": "Self-serve AI UGC ad generator for reference-aware video, reusable AI creators, product shots, and ad variants across multiple models.",
+            "description": "Self-serve AI UGC ad generator, in invite-only early access, for reference-aware video, reusable AI creators, product shots, and ad variants across multiple models.",
             "applicationCategory": "MultimediaApplication",
             "applicationSubCategory": "AI UGC ad generator",
             "operatingSystem": "Web",
@@ -106,8 +108,8 @@
               "url": "https://studio.shot.is/",
               "price": "4.99",
               "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock",
-              "category": "Limited-time launch offer"
+              "availability": "https://schema.org/LimitedAvailability",
+              "category": "Early-access launch price"
             }
           },
           {
@@ -128,14 +130,14 @@
     <noscript>
       <div style="padding:24px;max-width:760px;margin:0 auto;font-family:system-ui,sans-serif;color:#fff;background:#000;">
         <h1>AI UGC Ad Generator &amp; Video Studio | SHOT.IS</h1>
-        <p>Make one AI video from $4.99, buy a video pack for testing volume, or brief SHOT.IS for managed AI ad production.</p>
+        <p>Managed AI UGC ad production: brief SHOT.IS and get finished, test-ready ad variants. SHOT.IS Studio, the self-serve app, is in invite-only early access.</p>
         <ul>
-          <li><a href="/pricing" style="color:#ff1100;">Pricing</a></li>
-          <li><a href="/ai-ugc-ads" style="color:#ff1100;">AI UGC Ads</a></li>
-          <li><a href="/ai-video-ads" style="color:#ff1100;">AI Video Ads</a></li>
-          <li><a href="/virtual-influencers" style="color:#ff1100;">Virtual Influencers</a></li>
-          <li><a href="/about" style="color:#ff1100;">About</a></li>
-          <li><a href="/contact" style="color:#ff1100;">Contact</a></li>
+          <li><a href="/pricing" style="color:var(--accent);">Pricing</a></li>
+          <li><a href="/ai-ugc-ads" style="color:var(--accent);">AI UGC Ads</a></li>
+          <li><a href="/ai-video-ads" style="color:var(--accent);">AI Video Ads</a></li>
+          <li><a href="/virtual-influencers" style="color:var(--accent);">Virtual Influencers</a></li>
+          <li><a href="/about" style="color:var(--accent);">About</a></li>
+          <li><a href="/contact" style="color:var(--accent);">Contact</a></li>
         </ul>
 <a href="https://www.aidirectori.es" target="_blank" rel="noopener noreferrer"><img src="https://cdn.aidirectori.es/ai-tools/badges/dark-mode.png" alt="AI Directories Badge" /></a>
       </div>

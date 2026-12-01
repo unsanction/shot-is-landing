@@ -19,7 +19,7 @@ export type OgTarget = {
 const staticPages: OgTarget[] = [
   { key: 'about', title: 'About SHOT.IS', eyebrow: 'AI UGC Platform + Studio', kind: 'page' },
   { key: 'contact', title: 'Start an AI content sprint', eyebrow: 'Contact', kind: 'page' },
-  { key: 'pricing', title: 'AI Videos from $4.99', eyebrow: 'SHOT.IS Pricing', kind: 'page' },
+  { key: 'pricing', title: 'Priced per brief', eyebrow: 'SHOT.IS Pricing', kind: 'page' },
   { key: 'faq', title: 'Questions, answered straight', eyebrow: 'FAQ', kind: 'page' },
   { key: 'privacy', title: 'Privacy Policy', eyebrow: 'SHOT.IS', kind: 'page' },
   { key: 'terms', title: 'Terms of Service', eyebrow: 'SHOT.IS', kind: 'page' },
@@ -30,7 +30,7 @@ export const ogTargets: OgTarget[] = [
   {
     key: 'home',
     title: 'AI UGC Ad Generator & Production Studio',
-    eyebrow: 'Self-serve from $4.99',
+    eyebrow: 'Managed production · Studio by invite',
     kind: 'home',
   },
   ...servicePages.map(

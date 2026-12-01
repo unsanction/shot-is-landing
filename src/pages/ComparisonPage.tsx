@@ -3,7 +3,7 @@ import { HomeNav } from '../components/home/HomeNav';
 import type { ComparisonPageContent } from '../data/comparisonTypes';
 import { comparisonPages } from '../data/comparisons';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
-import { trackStudioClick, withUtm } from '../lib/track';
+import { CtaActions } from '../components/common/CtaActions';
 
 type ComparisonPageProps = {
   page: ComparisonPageContent;
@@ -238,19 +238,13 @@ export function ComparisonPage({ page }: ComparisonPageProps) {
               Compare with your own brief.
             </h2>
             <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-white/85 md:text-lg">
-              The honest test is a variant in your ad account. See the{' '}
+              The fastest test is a live variant in your ad account. See{' '}
               <a href="/ai-ugc-ads" className="underline underline-offset-4 hover:text-black">
-                AI UGC ads service
+                AI UGC ads
               </a>{' '}
-              or generate in the studio yourself.
+              or send us your product and we will ship test-ready variants.
             </p>
-            <a
-              href={withUtm('https://studio.shot.is/', 'comparison_page')}
-              onClick={() => trackStudioClick('comparison_page')}
-              className="mt-8 inline-flex items-center justify-center bg-white px-9 py-5 text-xs font-black uppercase tracking-[0.26em] text-black transition-all hover:-rotate-1 hover:bg-black hover:text-white"
-            >
-              Open the studio
-            </a>
+            <CtaActions location="comparison_page" />
           </div>
         </section>
       </main>

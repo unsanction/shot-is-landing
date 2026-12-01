@@ -153,7 +153,7 @@ const organizationSchema: Record<string, unknown> = {
   url: siteBaseUrl,
   logo: `${siteBaseUrl}/favicon.svg`,
   description:
-    'AI UGC ad generator and managed production studio for self-serve videos, creative testing packs, and campaign-ready ad variants.',
+    'Managed AI UGC ad production studio for campaign-ready ad variants, with SHOT.IS Studio, its self-serve app, in invite-only early access.',
   email: organizationEmail,
   knowsAbout: organizationKnowsAbout,
   ...(organizationFoundingDate ? { foundingDate: organizationFoundingDate } : {}),
@@ -172,7 +172,7 @@ const softwareApplicationSchema = {
   applicationSubCategory: 'AI UGC ad generator',
   operatingSystem: 'Web',
   description:
-    'Self-serve AI UGC ad generator for creating reference-aware video, reusable AI creators, product shots, keyframe-to-video generations, and ad variants across multiple models.',
+    'Self-serve AI UGC ad generator, in invite-only early access, for creating reference-aware video, reusable AI creators, product shots, keyframe-to-video generations, and ad variants across multiple models.',
   featureList: [
     'Reusable AI creator personas',
     'Product, outfit, and background reference images',
@@ -185,10 +185,11 @@ const softwareApplicationSchema = {
     url: studioUrl,
     price: launchOffer.priceValue,
     priceCurrency: launchOffer.currency,
-    availability: 'https://schema.org/InStock',
-    category: 'Limited-time launch offer',
+    // Sign-in is invite-only, so the offer is real but not open to everyone.
+    availability: 'https://schema.org/LimitedAvailability',
+    category: 'Early-access launch price',
     description:
-      'One self-serve AI video at the SHOT.IS launch price. Video packs with current volume pricing are available in Studio.',
+      'One AI video at the SHOT.IS launch price for invited early-access users. Video packs with current volume pricing are available inside Studio.',
   },
   publisher: { '@id': `${siteBaseUrl}/#organization` },
 };
@@ -732,8 +733,8 @@ export const buildLearnIndexSeo = (lang: LessonLang): PageSeo => {
   };
 };
 
-const aboutModifiedTime = '2026-08-25';
-const faqModifiedTime = '2026-08-25';
+const aboutModifiedTime = '2026-11-11';
+const faqModifiedTime = '2026-11-11';
 
 const buildAboutSchema = () => ({
   '@context': 'https://schema.org',
@@ -747,7 +748,7 @@ const buildAboutSchema = () => ({
       url: `${siteBaseUrl}/about`,
       name: 'About SHOT.IS: AI Ad Platform & Managed Studio',
       description:
-        'SHOT.IS combines a self-serve AI UGC ad generator with managed production for performance marketing teams.',
+        'SHOT.IS is a managed AI UGC ad production studio for performance marketing teams, with a self-serve Studio app in invite-only early access.',
       isPartOf: { '@id': `${siteBaseUrl}/#website` },
       about: { '@id': `${siteBaseUrl}/#organization` },
       mainEntity: { '@id': `${siteBaseUrl}/#organization` },
@@ -761,7 +762,7 @@ export const aboutSeo: PageSeo = {
   modifiedTime: aboutModifiedTime,
   title: 'About SHOT.IS: AI Ad Platform & Managed Studio',
   description:
-    'SHOT.IS combines a self-serve AI UGC ad generator with managed production for performance marketing teams.',
+    'SHOT.IS is a managed AI UGC ad production studio for performance marketing teams, with a self-serve Studio app in invite-only early access.',
   structuredData: buildAboutSchema(),
 };
 

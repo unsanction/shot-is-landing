@@ -1,18 +1,21 @@
 import { HomeFooter } from '../components/home/HomeFooter';
 import { HomeNav } from '../components/home/HomeNav';
+import { trackContactClick } from '../lib/track';
 
 const contactPaths = [
   {
     label: 'Email',
     value: 'hello@shot.is',
     href: 'mailto:hello@shot.is',
+    channel: 'hello',
   },
   {
     label: 'Press',
     value: 'press@shot.is',
     href: 'mailto:press@shot.is',
+    channel: 'press',
   },
-];
+] as const;
 
 export function ContactPage() {
   return (
@@ -23,13 +26,12 @@ export function ContactPage() {
       <main>
         <section className="px-5 pt-36 pb-16 md:px-8 md:pt-44 md:pb-24">
           <div className="mx-auto max-w-5xl">
-            <p className="mb-6 font-mono text-[10px] font-bold uppercase tracking-[0.34em] text-accent">Contact</p>
             <h1 className="text-[clamp(2rem,7vw,5.5rem)] font-extrabold uppercase leading-[0.92] tracking-tight">
-              Start an AI content sprint.
+              Brief a campaign.
             </h1>
-            <p className="mt-10 max-w-3xl text-lg font-medium leading-relaxed text-white/55 md:text-xl">
-              Tell us about the campaign. Brief the offer, the platform, and the testing volume you need. We respond
-              with a creative direction, scope, and timeline within two business days.
+            <p className="mt-10 max-w-2xl text-lg font-medium leading-relaxed text-white/65 md:text-xl">
+              Send the product, offer, platform, and how many variants you want to test. We reply with creative
+              direction, scope, and timeline within two business days.
             </p>
           </div>
         </section>
@@ -43,6 +45,7 @@ export function ContactPage() {
                 </p>
                 <a
                   href={item.href}
+                  onClick={() => trackContactClick(item.channel)}
                   className="break-all text-3xl font-black uppercase leading-none tracking-tight underline-offset-4 hover:text-accent hover:underline md:text-4xl"
                 >
                   {item.value}

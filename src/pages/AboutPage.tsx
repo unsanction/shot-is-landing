@@ -36,9 +36,9 @@ export function AboutPage() {
               An AI ad platform with a managed production team.
             </h1>
             <p className="mt-10 max-w-3xl text-lg font-medium leading-relaxed text-white/55 md:text-xl">
-              SHOT.IS combines a self-serve AI UGC ad generator with a remote-first managed studio. Generate one video
-              from $4.99, buy packs for creative testing, or hand over a campaign brief for creative direction,
-              multi-model generation, human QA, and finished edits.
+              SHOT.IS is a remote-first managed AI ad studio running on its own generation platform. Hand over a
+              campaign brief for creative direction, multi-model generation, human QA, and finished edits. Studio, the
+              self-serve app on the same pipeline, is in invite-only early access.
             </p>
           </div>
         </section>
@@ -117,9 +117,10 @@ export function AboutPage() {
               A small team, a deep stack.
             </h2>
             <p className="text-lg font-medium leading-relaxed text-white/55 md:text-xl">
-              SHOT.IS pairs a self-serve generation product with creative direction and post-production for teams that
-              need more than a tool. Generate directly in Studio, or get one managed team accountable for the brief,
-              the creator persona, generation, edit, and campaign-ready files. To scope a managed sprint, see{' '}
+              SHOT.IS pairs its own generation platform with creative direction and post-production for teams that
+              need more than a tool. One managed team stays accountable for the brief, the creator persona, generation,
+              edit, and campaign-ready files, while Studio, the self-serve app, opens by invite. To scope a managed
+              sprint, see{' '}
               <a href="/contact" className="text-accent underline-offset-4 hover:underline">
                 contact
               </a>

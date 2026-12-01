@@ -2,7 +2,7 @@ import { HomeFooter } from '../components/home/HomeFooter';
 import { HomeNav } from '../components/home/HomeNav';
 import { faqGroups, faqPageMeta } from '../data/faq';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
-import { trackStudioClick, withUtm } from '../lib/track';
+import { CtaActions } from '../components/common/CtaActions';
 
 export function FaqPage() {
   useRevealOnScroll();
@@ -87,16 +87,9 @@ export function FaqPage() {
               Still deciding? Test it.
             </h2>
             <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-white/85 md:text-lg">
-              The fastest answer is a real variant in your ad account. Start a sprint or generate in the studio
-              yourself.
+              Run one real variant in your ad account. Brief our team to ship it, or join the Studio waitlist.
             </p>
-            <a
-              href={withUtm('https://studio.shot.is/', 'faq_page')}
-              onClick={() => trackStudioClick('faq_page')}
-              className="mt-8 inline-flex items-center justify-center bg-white px-9 py-5 text-xs font-black uppercase tracking-[0.26em] text-black transition-all hover:-rotate-1 hover:bg-black hover:text-white"
-            >
-              Open the studio
-            </a>
+            <CtaActions location="faq_page" />
           </div>
         </section>
       </main>

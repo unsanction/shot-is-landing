@@ -11,7 +11,7 @@ import { getDownloadName, trackGiftEvent, trackVideoDownload, trackVideoPlay, us
  *
  * VARKA identity captured from varkacoffee.by + brand photos (neon + "to go" kiosks):
  * warm orange #ef7d24, golden amber #f9b732, charcoal #1b1b1b, cream #fff7e8, font Comfortaa.
- * SHOT.IS chrome uses its own system: black, red #ff1100, Unbounded + JetBrains Mono.
+ * SHOT.IS chrome uses its own system: black, the brand red (--accent), Unbounded + JetBrains Mono.
  */
 
 const brandStyle = {
@@ -23,7 +23,7 @@ const brandStyle = {
   '--v-orange-deep': '#d96a14',
   '--v-amber': '#f9b732',
   '--v-muted': '#7d7d7d',
-  '--shot-red': '#ff1100',
+  '--shot-red': 'var(--accent)',
   fontFamily: "'Comfortaa', system-ui, sans-serif",
 } as CSSProperties;
 

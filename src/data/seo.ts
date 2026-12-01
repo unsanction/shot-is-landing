@@ -29,7 +29,7 @@ export type FounderInfo = {
 export const founder: FounderInfo | null = {
   name: 'Ivan Kapeykin',
   role: 'Founder',
-  bio: 'Ivan Kapeykin founded SHOT.IS, a self-serve AI UGC ad generator and managed production studio. He runs the generation pipeline himself: keyframe-first workflows, model routing across Veo 3, Grok Imagine, and Kling, and the QA passes that keep a face and a product label identical across forty shots. He writes the field notes on the SHOT.IS blog.',
+  bio: 'Ivan Kapeykin founded SHOT.IS, a managed AI UGC ad production studio built on its own generation platform. He runs the generation pipeline himself: keyframe-first workflows, model routing across Veo 3, Grok Imagine, and Kling, and the QA passes that keep a face and a product label identical across forty shots. He writes the field notes on the SHOT.IS blog.',
   linkedIn: 'https://www.linkedin.com/in/ikapeykin/',
   photo: '/media/team/ivan-kapeykin.png',
 };
@@ -53,10 +53,10 @@ export const organizationKnowsAbout = [
 
 export const homeSeo = {
   path: '/',
-  dateModified: '2026-08-25',
+  dateModified: '2026-11-11',
   title: 'AI UGC Ad Generator & Video Studio | SHOT.IS',
   description:
-    'Make AI UGC ads from $4.99 in the self-serve SHOT.IS Studio, buy video packs for creative testing, or brief our team for finished campaigns.',
+    'Managed AI UGC ad production: brief SHOT.IS and get finished, test-ready ad variants. SHOT.IS Studio, the self-serve app, is in invite-only early access.',
 };
 
 export type ProofItem = { label: string; body: string };
@@ -372,14 +372,14 @@ export const servicePagesByPath = new Map(servicePages.map((page) => [page.path,
 export const homeAnswerBlocks = [
   {
     title: 'What is SHOT.IS?',
-    body: 'SHOT.IS is a self-serve AI UGC ad generator and a managed production studio. Generate a video yourself, buy a pack for testing volume, or hand the whole campaign to our team.',
+    body: 'A managed AI ad production studio powered by our own generation platform. Send the brief; we deliver finished, test-ready video ads.',
   },
   {
     title: 'How much does it cost?',
-    body: 'The launch offer starts at $4.99 for one self-serve AI video. Video packs use live volume pricing in Studio, and managed production is scoped to your campaign brief.',
+    body: 'Managed campaigns are quoted per brief. Self-serve Studio launches at $4.99 per video, with volume credit packs inside.',
   },
   {
-    title: 'When should I choose managed?',
-    body: 'Choose managed production when you need creative direction, product and identity QA, editing, and campaign-ready variants rather than a single generated clip.',
+    title: 'Can I use Studio myself?',
+    body: 'Studio is opening by invite. Join the waitlist below to claim a slot, or brief our managed team to ship this week.',
   },
 ];

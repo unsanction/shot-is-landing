@@ -7,29 +7,31 @@ export const navLinks: NavLink[] = [
   // One entry, not two: /learn is the hub over both screencasts and articles.
   // The article archive still lives at /blog and is linked from the hub and footer.
   { href: '/learn', label: 'Learn' },
-  // Keep the studio last: HomeNav pulls it off the end as the CTA and renders the
-  // rest as the menu, so inserting after this would drop a link from both.
-  { href: 'https://studio.shot.is/', label: 'Open Studio' },
+  // Keep the CTA last: HomeNav pulls it off the end as the mobile menu's button
+  // and renders the rest as the menu, so inserting after this would drop a link
+  // from both. It is the managed brief, not Studio: Studio sign-in is invite-only,
+  // and a nav link to it would only end on "waitlisted".
+  { href: '/contact', label: 'Brief a campaign' },
 ];
 
 /** Frames lifted straight out of shipped campaign cuts — no stock photography. */
 export const creators: Creator[] = [
   {
     name: 'PRODUCT HERO',
-    description: 'Packshot campaigns // neon studio look, 9:16',
+    description: 'Packshot campaigns · 9:16',
     alt: 'Frame from an AI-generated energy drink packshot ad on a neon backdrop',
     image: '/media/work/case-neon.jpg',
   },
   {
     name: 'CHARACTER SPOT',
-    description: 'Brand mascot as a repeatable persona',
+    description: 'Repeatable brand mascot',
     alt: 'Frame from an AI-generated character-led energy drink ad in a retro gaming room',
     image: '/media/work/case-retro.jpg',
     lifted: true,
   },
   {
     name: 'CREATOR UGC',
-    description: 'Virtual influencer personas // testimonial ads',
+    description: 'Virtual creator testimonials',
     alt: 'Frame from an AI-generated creator UGC ad shot in a bar interior',
     image: '/media/work/case-ugc.jpg',
   },

@@ -5,18 +5,19 @@ export const post: BlogPost = {
   lang: 'en',
   translationKey: 'ai-ugc-ads-cost',
   title: 'How Much Do AI UGC Ads Cost in 2026? Real Pipeline Numbers',
-  metaTitle: 'AI UGC Ads Cost in 2026: Real Numbers | SHOT.IS',
+  metaTitle: 'AI UGC Ads Cost & Pricing in 2026: Real Numbers | SHOT.IS',
   description:
-    'What AI UGC ads cost in 2026: real pipeline numbers for generation, QA, music, and assembly, plus why marginal cost per variant beats cost per video.',
+    'AI UGC ad pricing in 2026: tool plans, studio and creator rates per video, and the hidden costs (rejects, QA, music) that decide what one ad really costs.',
   excerpt:
     'The raw model bill is the smallest line item. Here is what an AI UGC ad actually costs once you count rejects, QA, music, and assembly.',
   datePublished: '2026-06-10',
-  dateModified: '2026-09-30',
+  dateModified: '2026-11-11',
   author: founderAuthor,
   ogImageKey: 'blog-ai-ugc-ads-cost',
   tags: ['AI UGC ads', 'cost', 'pricing', 'paid social'],
   tldr: [
     'Human UGC creators typically charge $150–$500+ per video in 2026; agencies charge more once usage rights and management are added.',
+    'AI UGC ad tools start around $29–$39 a month on credit-metered plans (HeyGen, Creatify, MakeUGC), Arcads is reported near $110 a month, and a studio pipeline lands in the low hundreds per finished video.',
     'A real AI pipeline generates 2–4 candidates per shot to keep one, so a 6–12 shot ad means roughly 12–48 clip generations rather than 6–12.',
     'Raw model compute is the smallest cost line in AI UGC production; iteration/QA time, music licensing, and assembly are where DIY budgets quietly grow.',
     'Marginal cost per variant, rather than cost per finished video, is the metric that matters for paid social, because hooks fatigue in days and testing volume wins.',
@@ -25,6 +26,31 @@ export const post: BlogPost = {
     {
       type: 'p',
       text: 'In 2026, an AI UGC ad costs anywhere from a few dollars in raw model compute, if you run everything yourself and count only the API bill, to low hundreds per finished video through a studio or platform. Human UGC creators typically charge $150–$500+ per video before usage rights. The honest number always lands above the compute bill, because real production burns 2–4 generation candidates per shot to keep one, plus QA, music licensing, and assembly time. For paid social, the number that decides your budget is marginal cost per variant, where AI is cheaper by an order of magnitude.',
+    },
+    {
+      type: 'h2',
+      id: 'price-per-video',
+      text: 'How much does an AI UGC ad cost per video?',
+    },
+    {
+      type: 'p',
+      text: 'AI UGC ad pricing runs from about $29–$39 a month for avatar tools to low hundreds per finished video from a studio pipeline, against $150–$500+ per video for human UGC creators before usage rights. Entry price is what each option charges to start; the last column, what the next variant costs, is the one that decides a testing budget.',
+    },
+    {
+      type: 'table',
+      caption: 'AI UGC ad pricing at a glance. Entry prices as published or reported in July 2026; check current plans at signup.',
+      headers: ['Option', 'Entry price', 'What you get for it', 'The next variant'],
+      rows: [
+        ['DIY on raw model subscriptions', 'Tens to a few hundred dollars a month', 'A few dollars of compute per ad, plus hours of your own QA, editing, and music work', 'Cheap compute, expensive time'],
+        ['Avatar tools (HeyGen, Creatify, MakeUGC)', '$29–$39 a month, credit-metered', 'Avatar-led clips inside a credit allowance; premium avatars burn credits fastest', 'Cheap until the credits run out'],
+        ['Arcads', 'Unpublished; ~$110 a month reported', 'Strong raw actor clips, around $11+ each reported; captions, music, and B-roll are yours to finish', 'Another paid clip plus your edit'],
+        ['Human UGC creators', '$150–$500+ per video; marketplaces like Billo from ~$99', 'A real person filming your product, before usage rights for paid placements', 'Close to a full re-shoot'],
+        ['Studio pipeline (e.g. SHOT.IS managed)', 'Scoped per brief', 'Finished videos in the low hundreds each, with QA, licensed music, and assembly included', 'A few regenerated shots'],
+      ],
+    },
+    {
+      type: 'p',
+      text: 'For the feature-by-feature picture behind these prices, see [AI UGC ad tools compared](/compare/ai-ugc-ad-tools). The rest of this post explains why the sticker price is the smallest part of the bill.',
     },
     {
       type: 'h2',
@@ -240,7 +266,7 @@ export const post: BlogPost = {
     {
       question: 'How much do AI UGC ads cost compared to human UGC creators?',
       answer:
-        'Human UGC creators typically charge $150–$500+ per video before usage rights, and agencies charge more. AI UGC ads range from a few dollars in raw compute if you do it yourself to low hundreds per finished video via a studio. The bigger gap shows up on variants, which cost a fraction of a re-shoot.',
+        'Human UGC creators typically charge $150–$500+ per video before usage rights, and agencies charge more. AI UGC ads range from a few dollars in raw compute if you do it yourself, through $29–$39 a month for credit-metered avatar tools, to low hundreds per finished video via a studio. The bigger gap shows up on variants, which cost a fraction of a re-shoot.',
     },
     {
       question: 'Why does an AI UGC ad cost more than the raw model subscription suggests?',
