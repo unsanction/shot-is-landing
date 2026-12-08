@@ -11,7 +11,7 @@ import {
   type DemoNodeStatus,
   type DemoPreset,
 } from '../../data/canvasDemo';
-import { track, trackCta } from '../../lib/track';
+import { track, trackStudioClick, withUtm } from '../../lib/track';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 type Phase = 'idle' | 'running' | 'done' | 'dirty';
@@ -715,8 +715,8 @@ export function CanvasDemoSection() {
           <p>
             <strong>One graph.</strong> Every reference, branch, and render cached and reusable.
           </p>
-          <a href="#join" onClick={() => trackCta('canvas_demo', 'early_access')}>
-            Request Canvas access <span aria-hidden="true">↓</span>
+          <a href={withUtm('https://studio.shot.is/', 'canvas_demo')} onClick={() => trackStudioClick('canvas_demo')}>
+            Open Canvas in Studio <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>

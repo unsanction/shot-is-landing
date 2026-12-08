@@ -19,8 +19,7 @@ const footerGroups: Array<{ title: string; links: FooterLink[] }> = [
   {
     title: 'Product',
     links: [
-      // Studio sign-in is invite-only, so the footer points at its waitlist.
-      { label: 'Studio early access', href: '/#join' },
+      { label: 'Open Studio', href: 'https://studio.shot.is/' },
       { label: 'Pricing', href: '/pricing' },
       { label: 'AI UGC Ads', href: '/ai-ugc-ads' },
       { label: 'AI Video Ads', href: '/ai-video-ads' },

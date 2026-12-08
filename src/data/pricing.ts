@@ -47,19 +47,19 @@ export const pricingOptions: PricingOption[] = [
   },
   {
     id: 'single',
-    eyebrow: 'Studio · early access',
+    eyebrow: 'Studio',
     title: 'One AI video',
     price: launchOffer.price,
     unit: 'per video',
     description:
-      'Generate a real ad in SHOT.IS Studio with zero subscription. Invite-only during launch — join the list and we email your slot.',
+      'Generate a real ad in SHOT.IS Studio with zero subscription. Pick the model, lock your references, and see the cost before you run.',
     features: [
       'Pay per video, no monthly lock-in',
       'Reference-locked faces and products',
       'Exact credit cost shown before you run',
     ],
-    cta: 'Request early access',
-    href: studioWaitlistHref,
+    cta: 'Open Studio',
+    href: studioUrl,
   },
   {
     id: 'packs',
@@ -68,14 +68,14 @@ export const pricingOptions: PricingOption[] = [
     price: 'Volume',
     unit: 'credit packs',
     description:
-      'Built for teams testing 10+ hooks a week across multiple models. Pack pricing unlocks inside Studio with your invite.',
+      'Built for teams testing 10+ hooks a week across multiple models. Pack sizes and checkout pricing live inside Studio.',
     features: [
       'Multi-variant hook and angle testing',
       'Route credits across Veo, Kling & more',
       'Transparent checkout pricing inside Studio',
     ],
-    cta: 'Join waitlist',
-    href: studioWaitlistHref,
+    cta: 'See packs in Studio',
+    href: studioUrl,
   },
 ];
 

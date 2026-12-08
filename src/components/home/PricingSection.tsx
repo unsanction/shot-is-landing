@@ -1,5 +1,5 @@
 import { launchOffer, pricingOptions } from '../../data/pricing';
-import { trackCta, type CtaLocation } from '../../lib/track';
+import { isStudioUrl, trackCta, trackStudioClick, withUtm, type CtaLocation } from '../../lib/track';
 
 type PricingCardsProps = {
   location: CtaLocation;
@@ -55,8 +55,8 @@ export function PricingCards({ location }: PricingCardsProps) {
               ))}
             </ul>
             <a
-              href={option.href}
-              onClick={() => trackCta(location, option.cta)}
+              href={isStudioUrl(option.href) ? withUtm(option.href, location) : option.href}
+              onClick={() => (isStudioUrl(option.href) ? trackStudioClick(location) : trackCta(location, option.cta))}
               className={`mt-auto inline-flex min-h-14 items-center justify-center px-6 py-4 text-center text-[11px] font-black uppercase tracking-[0.22em] transition-all hover:-rotate-1 ${
                 option.featured
                   ? 'bg-white text-black hover:bg-black hover:text-white'

@@ -7,11 +7,9 @@ export const navLinks: NavLink[] = [
   // One entry, not two: /learn is the hub over both screencasts and articles.
   // The article archive still lives at /blog and is linked from the hub and footer.
   { href: '/learn', label: 'Learn' },
-  // Keep the CTA last: HomeNav pulls it off the end as the mobile menu's button
-  // and renders the rest as the menu, so inserting after this would drop a link
-  // from both. It is the managed brief, not Studio: Studio sign-in is invite-only,
-  // and a nav link to it would only end on "waitlisted".
-  { href: '/contact', label: 'Brief a campaign' },
+  // Keep the Studio CTA last: HomeNav pulls it off the end as the mobile menu's button
+  // and renders the rest as the menu.
+  { href: 'https://studio.shot.is/', label: 'Open Studio' },
 ];
 
 /** Frames lifted straight out of shipped campaign cuts — no stock photography. */

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { trackCta } from '../../lib/track';
+import { trackCta, trackStudioClick, withUtm } from '../../lib/track';
 
 export function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -76,22 +76,22 @@ export function HeroSection() {
           </span>
         </h1>
         <p className="mx-auto mb-16 max-w-2xl text-lg font-medium leading-snug text-white/70 sm:text-xl md:text-2xl">
-          Send a brief, get finished ad variants built to test and scale. Or request early access to Studio.
+          Generate AI UGC ads yourself in Studio from $4.99, or send a brief and get finished ad variants in days.
         </p>
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
           <a
-            href="/contact"
-            onClick={() => trackCta('hero', 'managed_brief')}
+            href={withUtm('https://studio.shot.is/', 'hero')}
+            onClick={() => trackStudioClick('hero')}
             className="inline-flex min-h-16 w-full items-center justify-center bg-white px-7 py-5 text-center text-[11px] font-black uppercase tracking-[0.24em] text-black transition-all hover:-rotate-1 hover:bg-accent hover:text-white active:scale-95 sm:w-auto md:px-10 md:text-xs"
           >
-            Brief a campaign
+            Open Studio
           </a>
           <a
-            href="#join"
-            onClick={() => trackCta('hero', 'early_access')}
+            href="/contact"
+            onClick={() => trackCta('hero', 'managed_brief')}
             className="inline-flex min-h-16 w-full items-center justify-center border border-white/25 bg-black/20 px-7 py-5 text-center text-[11px] font-black uppercase tracking-[0.24em] text-white transition-all hover:border-white hover:bg-white hover:text-black active:scale-95 sm:w-auto md:px-10 md:text-xs"
           >
-            Request Studio access
+            Brief a campaign
           </a>
         </div>
       </div>
